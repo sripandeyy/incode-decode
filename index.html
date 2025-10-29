@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Message Encoder / Decoder</title>
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      text-align: center;
+      background: #0b132b;
+      color: #f0f0f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #5bc0be;
+    }
+    p {
+      font-size: 1rem;
+      color: #cccccc;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+      background: #1c2541;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      background: #1c2541;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #5bc0be;
+    }
+  </style>
+</head>
+<body>
+  <h1>Message Encoder / Decoder</h1>
+
+  <p>
+    ⚠️ <strong>Important:</strong> This website only encodes alphabets (A–Z, a–z), numbers (0–9), and spaces.<br>
+    Special characters like <code>! @ # ? . ,</code> etc. will remain unchanged.<br>
+    For best results, please <strong>avoid using special characters</strong> and make sure to <strong>add a space after every word</strong> while encoding or decoding.
+  </p>
+
+  <div>
+    <button onclick="window.location.href='encode.html'">Encode a Message</button>
+    <button onclick="window.location.href='decode.html'">Decode a Message</button>
+  </div>
+</body>
+</html>

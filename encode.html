@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encode Message</title>
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      background: #1c2541;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      margin-top: 20px;
+      font-size: 1rem;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 10px;
+      background: #5bc0be;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      background: #0b132b;
+      padding: 20px;
+      border-radius: 10px;
+      word-wrap: break-word;
+      display: inline-block;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Encode a Message</h1>
+  <textarea id="inputText" placeholder="Enter your message here..."></textarea><br />
+  <button onclick="encodeMessage()">Encode</button>
+  <div class="output" id="outputText"></div>
+  <br /><br />
+  <button onclick="window.location.href='index.html'">⬅ Back</button>
+
+  <script>
+    const encodingMap = {
+      'A': '!', 'B': '@', 'C': '#', 'D': '$', 'E': '%', 'F': '^', 'G': '&',
+      'H': '*', 'I': '(', 'J': ')', 'K': '-', 'L': '_', 'M': '+', 'N': '=',
+      'O': '{', 'P': '}', 'Q': '[', 'R': ']', 'S': ':', 'T': ';', 'U': '"',
+      'V': "'", 'W': '<', 'X': '>', 'Y': '?.', 'Z': '/',
+      'a': '1', 'b': '2', 'c': '3', 'd': '4', 'e': '5', 'f': '6', 'g': '7',
+      'h': '8', 'i': '9', 'j': '0', 'k': '~', 'l': '`', 'm': '|', 'n': '.',
+      'o': ',', 'p': '€', 'q': '£', 'r': '¥', 's': '¢', 't': '§', 'u': '©',
+      'v': '®', 'w': '™', 'x': '✓', 'y': '★', 'z': '♦',
+      '0': 'Ω', '1': '∆', '2': 'π', '3': '√', '4': '÷', '5': '×', '6': '¶', '7': '∆', '8': '∞', '9': '∑', ' ': '_'
+    };
+
+    function encodeMessage() {
+      const input = document.getElementById("inputText").value;
+      let encoded = "";
+
+      for (let ch of input) {
+        if (encodingMap[ch] !== undefined) {
+          encoded += encodingMap[ch];
+        } else {
+          // keep all non A-Z, a-z, 0-9, space as-is
+          encoded += ch;
+        }
+      }
+
+      document.getElementById("outputText").textContent = encoded;
+    }
+  </script>
+</body>
+</html>
